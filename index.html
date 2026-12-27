@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 5 — Kiểm nghiệm thuốc viên nang Paracetamol 500 mg</title>
+<style>
+:root{--blue:#265c8a;--ink:#18304a;--soft:#5d6e80;--bg:#eef4f9;--card:#fff;--green:#1e7846;--red:#c6283e;--amber:#b46e0a;--line:#cfdde9}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#1d4a6e,#2e6ea3);color:#fff;padding:26px 18px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(22px,4vw,34px)}
+header p{margin:0;opacity:.92}
+.badge{display:none;background:#ffd75e;color:#5a4300;font-weight:700;border-radius:999px;padding:3px 14px;margin-top:10px}
+body.gv .badge{display:inline-block}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 10px 4px;max-width:980px;margin:auto}
+nav button{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer}
+nav button.active{background:var(--blue);color:#fff}
+nav button.done{border-color:var(--green);color:var(--green)}
+nav button.done.active{background:var(--green);color:#fff}
+nav button:disabled{opacity:.38;cursor:not-allowed}
+main{max-width:980px;margin:auto;padding:14px 14px 60px}
+section.ind{display:none;background:var(--card);border-radius:16px;padding:20px;box-shadow:0 2px 14px rgba(24,48,74,.10);margin-top:12px}
+section.ind.show{display:block}
+h2{margin:0 0 4px;font-size:clamp(20px,3.4vw,27px);color:var(--blue)}
+.req{background:#e8f1f8;border-left:5px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0}
+video{width:100%;border-radius:12px;background:#0d2238;display:block}
+.debai{font-weight:700;margin:18px 0 6px}
+.reveal-frames{background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:8px 0}
+.frame-picker{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:#fbfdff}
+.frame-buttons{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.frame-choice{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.frame-choice[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.error-detail{border:1.5px solid #f3c3cb;background:#fff7f8;border-radius:12px;padding:14px;margin:12px 0}
+.error-detail h3{margin:0 0 10px;color:var(--red)}
+.error-detail label{display:block;font-weight:700;margin:10px 0 5px}
+.error-detail textarea{min-height:64px}
+fieldset{border:1.5px solid var(--line);border-radius:12px;margin:14px 0;padding:12px 16px}
+legend{font-weight:700;padding:0 6px}
+label.opt{display:block;padding:5px 0;cursor:pointer}
+textarea{width:100%;min-height:74px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+.submit{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:13px 30px;font-size:16.5px;font-weight:700;cursor:pointer;margin-top:8px}
+.skip{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;margin-top:10px}
+.feedback{border-radius:12px;padding:14px 16px;margin-top:16px;display:none}
+.feedback.hint{display:block;background:#fff6e0;border:1.5px solid #ecc26a}
+.feedback.ok{display:block;background:#e5f4ec;border:1.5px solid #8fceac}
+.feedback.answer{display:block;background:#e8f1f8;border:1.5px solid var(--blue)}
+.feedback h3{margin:0 0 8px}
+.feedback ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#e8f1f8}
+.gv-answer{display:none;background:#fffbe8;border:1.5px dashed var(--amber);border-radius:12px;padding:14px 16px;margin-top:16px}
+body.gv .gv-answer{display:block}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 34px}
+.post-card{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;background:#fbfdff}
+.post-card h3{margin:0 0 8px;color:var(--blue)}
+.post-card input[type=text],.post-card input[type=number],.post-card select{font:inherit;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink);max-width:100%}
+.post-card input[type=text],.post-card input[type=number]{width:min(260px,100%)}
+.inline-input{display:inline-block;width:150px!important;margin:4px}
+.match-row{display:grid;grid-template-columns:1fr minmax(180px,1fr);gap:10px;align-items:center;margin:10px 0}
+.order-list{display:grid;gap:9px;margin:12px 0}
+.order-step{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;cursor:pointer;color:var(--ink)}
+.order-step .num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font-weight:800}
+.order-step.selected{border-color:var(--blue);background:#e8f1f8}
+.order-step.selected .num{background:var(--blue);color:#fff}
+.reset-order{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0}
+.lan3-banner{background:#fff6e0;border:2px solid var(--amber);border-radius:12px;padding:14px 16px;margin:14px 0}
+.lan3-banner .timer{font-size:22px;font-weight:800;color:var(--red)}
+body.lan3-done .post-card .gv-answer{display:block}
+.completion-box{background:#e5f4ec;border:1.5px solid #8fceac;border-radius:12px;padding:16px;margin-top:18px}
+@media(max-width:560px){.match-row{grid-template-columns:1fr}} 
+@media(max-width:560px){section.ind{padding:14px}.frame-choice{flex:1 1 42%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bài 5 — Kiểm nghiệm thuốc viên nang Paracetamol 500 mg</h1>
+  <p>Viên nang paracetamol 500 mg · Clip không có tiếng, hãy đọc phụ đề · Số liệu trong clip là ví dụ minh họa</p>
+  <p style="font-weight:700;margin-top:8px">Hoàn thành hoạt động này trước buổi thực nghiệm trên lớp. Bạn phải trả lời đầy đủ câu hỏi của cả 7 chỉ tiêu thực hiện, câu tổng hợp và hoạt động Post-test. Chỉ tiêu độ hòa tan chỉ giới thiệu yêu cầu (không dưới 75% lượng ghi nhãn hòa tan trong 45 phút) và không thực hiện trong buổi thực tập.</p>
+  <p>Hãy xem clip, chọn các khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn. Đáp án sẽ được thảo luận trên lớp.</p>
+  <span class="badge">Chế độ giáo viên — đáp án mẫu đang hiện</span>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>Cả 7 chỉ tiêu thực hiện, câu tổng hợp và Post-test đều mở ngay từ đầu; hãy dùng mục lục để chuyển tới từng phần và trả lời đầy đủ. Độ hòa tan chỉ giới thiệu yêu cầu, không thực hiện. Mỗi chỉ tiêu làm tối đa 2 lần; Post-test làm 2 lần luyện tập và lần thứ ba tính điểm do giảng viên mở bằng link riêng sau buổi thực hành, có giới hạn thời gian; trang cho biết bạn làm đúng hay chưa đúng, đã đúng bao nhiêu hoạt động và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</footer>
+<script>
+const DATA=[
+{id:1,title:"Chỉ tiêu 1 — Tính chất",video:"clip-chi-tieu-1.mp4",
+ req:"Yêu cầu: nang cứng bên trong chứa bột thuốc màu trắng, không mùi. Nhận xét bằng cảm quan. Độ hòa tan chỉ giới thiệu yêu cầu không dưới 75% lượng ghi nhãn hòa tan trong 45 phút, không thực hiện trong buổi thực tập.",
+ frames:[["1.1"],["1.2"],["1.3"],["1.4"],["1.5"],["1.6"]],
+ wrong:["1.3","1.5"],
+ missingOpts:["Chưa mở nang để xem bột thuốc bên trong","Chưa nhận xét mùi của bột thuốc","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý nguồn sáng dùng để nhận xét màu bột thuốc, và đối chiếu dòng ghi sổ tay với đầy đủ yêu cầu tính chất.",
+ errKeys:[[["den vang","anh sang vang","bong den vang"],["anh sang thuong","anh sang ban ngay","khong dung den vang"]],
+          [["thieu khong mui","chua ghi mui","bo sot mui","khong ghi mui"],["khong mui","ghi day du","bo sung mui"]]],
+ verdictKeys:[["dat"],["trang"],["khong mui"]],
+ model:"<ul><li><b>Thao tác sai 1 — khung 1.3:</b> quan sát màu bột thuốc dưới đèn vàng, bột ngả vàng nên nhận xét màu bị sai lệch; sửa lại là quan sát dưới ánh sáng thường (ánh sáng ban ngày), bột thuốc màu trắng.</li><li><b>Thao tác sai 2 — khung 1.5:</b> sổ tay ghi “Nang cứng, bột màu trắng” còn thiếu nhận xét mùi; sửa lại là ghi đầy đủ “Nang cứng, bột thuốc màu trắng, không mùi”.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt, vì nang cứng, bột thuốc màu trắng, không mùi đúng yêu cầu.</li></ul>"},
+{id:2,title:"Chỉ tiêu 2 — Độ đồng đều khối lượng",video:"clip-chi-tieu-2.mp4",
+ req:"Yêu cầu: chênh lệch khối lượng bột thuốc trong nang không quá ±7,5% khối lượng trung bình. Tiến hành với 20 nang: cân riêng từng nang cả vỏ và thuốc, lấy hết thuốc ra, dùng bông gòn lau sạch vỏ, cân vỏ rỗng; khối lượng bột từng nang là hiệu hai lần cân. Đạt khi không quá 2 trong 20 nang ngoài giới hạn và không nang nào vượt gấp đôi giới hạn. Ghi khối lượng từng nang, vỏ nang, bột thuốc và khối lượng trung bình tới 4 chữ số thập phân.",
+ frames:[["2.1"],["2.2"],["2.3"],["2.4"],["2.5"],["2.6"],["2.7"]],
+ wrong:["2.3","2.5"],
+ missingOpts:["Chưa lau sạch vỏ nang bằng bông gòn","Chưa cân riêng từng nang nguyên","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý số nang đặt trên đĩa cân ở từng khung và tình trạng vỏ nang khi cân vỏ rỗng; ghi khối lượng tới 4 chữ số thập phân.",
+ errKeys:[[["can gop","can chung","20 nang cung","ca 20 nang","chia cho 20"],["can rieng","tung nang"]],
+          [["con bot","chua lau","bot bam","chua sach"],["lau sach","bong gon","truoc khi can vo"]]],
+ verdictKeys:[["dat"],["0/20","0 trong 20"],["7,5","7.5","0,5402","0.5402","0,4997","0.4997","0,5807","0.5807","0,5260","0.5260","0,5550","0.5550"]],
+ model:"<ul><li><b>Thao tác sai 1 — khung 2.3:</b> đặt cả 20 nang lên đĩa cân cân gộp một lần, không biết khối lượng từng nang; sửa lại là cân riêng từng nang cả vỏ và thuốc.</li><li><b>Thao tác sai 2 — khung 2.5:</b> cân vỏ nang khi trong vỏ vẫn còn bột thuốc bám, bông gòn chưa dùng; sửa lại là lấy hết thuốc, dùng bông gòn lau sạch vỏ rồi mới cân vỏ rỗng.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> khối lượng trung bình 0,5402 g, giới hạn 0,4997–0,5807 g, nhẹ nhất 0,5260 g, nặng nhất 0,5550 g, 0/20 nang ngoài giới hạn ±7,5% nên đạt.</li></ul>"},
+{id:3,title:"Chỉ tiêu 3 — Định tính",video:"clip-chi-tieu-3.mp4",
+ req:"Yêu cầu: phản ứng hóa học đặc trưng của paracetamol (đun sôi 0,1 g cắn với 1 ml acid hydrocloric trong 3 phút, thêm 10 ml nước cất, để nguội, thêm 1 giọt kali dicromat 5% xuất hiện màu tím không chuyển sang đỏ; độ chảy của cắn khoảng 168–172 °C) và vết chính sắc ký lớp mỏng của dung dịch thử tương ứng vị trí, kích thước, màu sắc với dung dịch đối chiếu khi quan sát dưới tử ngoại 254 nm.",
+ frames:[["3.1"],["3.2"],["3.3"],["3.4"],["3.5"],["3.6"],["3.7"],["3.8"],["3.9"]],
+ wrong:["3.4","3.8"],
+ missingOpts:["Chưa sấy cắn ở 105 °C để đo độ chảy","Chưa triển khai sắc ký đến 15 cm","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý hơi bốc lên từ ống nghiệm khi nhỏ kali dicromat, và nguồn sáng dùng để quan sát bản mỏng.",
+ errKeys:[[["con nong","chua them nuoc","chua de nguoi","nho ngay","boc hoi"],["them 10 ml nuoc","de nguoi","roi moi them","sau khi nguoi"]],
+          [["anh sang thuong","chua dung tu ngoai","khong phai tu ngoai","tren ban"],["tu ngoai 254","254 nm"]]],
+ verdictKeys:[["dat"],["tim"],["170"]],
+ model:"<ul><li><b>Thao tác sai 1 — khung 3.4:</b> nhỏ kali dicromat 5% ngay khi dung dịch còn nóng bốc hơi, chưa thêm 10 ml nước cất và chưa để nguội; sửa lại là thêm 10 ml nước cất, để nguội rồi mới thêm 1 giọt kali dicromat 5%.</li><li><b>Thao tác sai 2 — khung 3.8:</b> quan sát bản mỏng dưới ánh sáng thường trên bàn; sửa lại là quan sát dưới ánh sáng tử ngoại 254 nm.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt (đúng), vì xuất hiện màu tím không chuyển sang đỏ, độ chảy 170 °C trong khoảng 168–172 °C và vết chính của dung dịch thử tương ứng dung dịch đối chiếu.</li></ul>"},
+{id:4,title:"Chỉ tiêu 4 — 4-Aminophenol (HPLC)",video:"clip-chi-tieu-4.mp4",
+ req:"Yêu cầu: 4-aminophenol không được quá 0,1%. HPLC cột C18 (250 × 4,6 mm, 10 µm), đầu dò PDA ở 272 nm, tốc độ dòng 2 ml/phút, thể tích tiêm 20 µl; diện tích pic 4-aminophenol của dung dịch thử không lớn hơn diện tích pic của dung dịch chuẩn 0,001% trong methanol 15%.",
+ frames:[["4.1"],["4.2"],["4.3"],["4.4"],["4.5"],["4.6"],["4.7"]],
+ wrong:["4.3","4.4"],
+ missingOpts:["Chưa lọc dung dịch thử","Chưa tiêm dung dịch chuẩn","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý bước sóng hiện trên màn hình đầu dò PDA và nồng độ in trên nhãn lọ dung dịch chuẩn.",
+ errKeys:[[["257"],["272"]],
+          [["0,01","0.01","gap muoi","10 lan"],["0,001","0.001"]]],
+ verdictKeys:[["dat"],["12 480","12480"],["15 620","15620","0,1"]],
+ model:"<ul><li><b>Thao tác sai 1 — khung 4.3:</b> đầu dò PDA đặt ở 257 nm; sửa lại là đặt bước sóng phát hiện 272 nm.</li><li><b>Thao tác sai 2 — khung 4.4:</b> lọ dung dịch chuẩn ghi 0,01% 4-aminophenol, gấp mười lần quy định; sửa lại là dùng dung dịch chuẩn chứa 0,001% 4-aminophenol trong methanol 15%.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> diện tích pic thử 12 480 nhỏ hơn pic chuẩn 15 620 nên 4-aminophenol không quá 0,1%, đạt.</li></ul>"},
+{id:5,title:"Chỉ tiêu 5 — Tạp chất liên quan",video:"clip-chi-tieu-5.mp4",
+ req:"Yêu cầu: xác định 4′-cloroacetanilid bằng sắc ký lớp mỏng silica gel F254, dung môi toluen–aceton–cloroform (10 : 25 : 65). Chấm dung dịch thử (1) 200 µl; dung dịch thử (2), đối chiếu (1) và đối chiếu (2) mỗi dung dịch 40 µl; triển khai khoảng 9 cm trong bình không lót giấy, để khô, quan sát tử ngoại 254 nm. Thử nghiệm có giá trị khi đối chiếu (2) có hai vết tách rõ, vết 4′-cloroacetanilid có Rf lớn hơn; vết tương ứng trên dung dịch thử (1) và vết phụ Rf thấp hơn trên dung dịch thử (2) không đậm hơn vết đối chiếu (1).",
+ frames:[["5.1"],["5.2"],["5.3"],["5.4"],["5.5"],["5.6"],["5.7"],["5.8"]],
+ wrong:["5.4","5.7"],
+ missingOpts:["Chưa siêu âm dung dịch thử (1) trong 30 phút","Chưa để bản mỏng khô hoàn toàn","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý thể tích hiện trên micropipet khi chấm dung dịch thử (1) và vệt đối chiếu được khoanh để so độ đậm vết.",
+ errKeys:[[["40","thieu the tich","it hon"],["200"]],
+          [["doi chieu (2)","doi chieu 2","dc2","d c 2"],["doi chieu (1)","doi chieu 1","dc1","d c 1"]]],
+ verdictKeys:[["dat"],["nhat hon"],["doi chieu (1)","doi chieu 1","dc1"]],
+ model:"<ul><li><b>Thao tác sai 1 — khung 5.4:</b> micropipet đặt 40 µl để chấm dung dịch thử (1); sửa lại là chấm dung dịch thử (1) 200 µl (dung dịch thử (2), đối chiếu (1) và đối chiếu (2) mới chấm 40 µl).</li><li><b>Thao tác sai 2 — khung 5.7:</b> so độ đậm vết 4′-cloroacetanilid của dung dịch thử (1) với vết của đối chiếu (2); sửa lại là so với vết của dung dịch đối chiếu (1).</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đối chiếu (2) tách hai vết rõ nên thử nghiệm có giá trị; vết của dung dịch thử (1) và vết phụ của dung dịch thử (2) đều nhạt hơn đối chiếu (1) nên đạt.</li></ul>"},
+{id:6,title:"Chỉ tiêu 6 — Định lượng",video:"clip-chi-tieu-6.mp4",
+ req:"Yêu cầu: paracetamol từ 95,0% đến 105,0% lượng ghi trên nhãn trong một nang. Cân chính xác lượng bột tương ứng khoảng 0,0500 g paracetamol vào bình định mức 100 ml, thêm 20 ml natri hydroxyd 0,1 M và 40 ml nước, siêu âm khoảng 15 phút, để nguội, thêm nước đến định mức, lọc bỏ 20–30 ml dịch lọc đầu (dịch lọc A). Lấy chính xác 5 ml dịch lọc A pha loãng thành 50 ml (dung dịch B); lấy chính xác 5 ml dung dịch B thêm 5 ml natri hydroxyd 0,1 M, pha loãng thành 50 ml; đo độ hấp thụ ở 257 nm, cốc dày 1 cm, mẫu trắng natri hydroxyd 0,01 M, A(1%, 1 cm) = 715.",
+ frames:[["6.1"],["6.2"],["6.3"],["6.4"],["6.5"],["6.6"],["6.7"],["6.8"]],
+ wrong:["6.3","6.5"],
+ missingOpts:["Chưa lọc bỏ 20–30 ml dịch lọc đầu","Chưa siêu âm khoảng 15 phút","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý dung tích in trên bình định mức khi pha dung dịch B và nhãn ghi trên cốc mẫu trắng.",
+ errKeys:[[["100 ml","binh 100","gap doi"],["50 ml","binh 50"]],
+          [["nuoc"],["natri hydroxyd 0,01","naoh 0,01","natri hydroxyd 0.01","naoh 0.01"]]],
+ verdictKeys:[["dat"],["101,5","101.5"],["95"],["105"]],
+ model:"<ul><li><b>Thao tác sai 1 — khung 6.3:</b> lấy 5 ml dịch lọc A cho vào bình định mức 100 ml; sửa lại là pha loãng 5 ml dịch lọc A thành 50 ml dung dịch B.</li><li><b>Thao tác sai 2 — khung 6.5:</b> cốc mẫu trắng ghi là nước; sửa lại là dùng dung dịch natri hydroxyd 0,01 M làm mẫu trắng.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> H% = (0,3642/715) × 100000 × (0,5402/0,0542) × 100/500 = 101,5%, trong giới hạn 95,0–105,0% nên đạt.</li></ul>"},
+{id:7,title:"Chỉ tiêu 7 — Độ đồng đều đơn vị liều",video:"clip-chi-tieu-7.mp4",
+ req:"Yêu cầu: giá trị chấp nhận AV tính trên 10 đơn vị đầu tiên nhỏ hơn hoặc bằng 15%. Lấy không ít hơn 30 nang, cân chính xác 10 nang riêng biệt, lấy hết thuốc, lau sạch vỏ, cân vỏ rỗng, tính khối lượng bột từng nang wi; Xi = wi × A/W với A là hàm lượng phần trăm từ phần định lượng, W là khối lượng trung bình của các đơn vị thử dùng trong phần định lượng; AV = |M − X| + ks, k = 2,4 khi thử 10 nang; khi 98,5% ≤ X ≤ 101,5% thì M = X. Ghi khối lượng bột từng nang wi và khối lượng trung bình W tới 4 chữ số thập phân.",
+ frames:[["7.1"],["7.2"],["7.3"],["7.4"],["7.5"],["7.6"]],
+ wrong:["7.3","7.5"],
+ missingOpts:["Chưa lấy không ít hơn 30 nang từ mẫu","Chưa lau sạch vỏ nang bằng bông gòn","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý giá trị W ghi trong sổ tay lấy từ đâu, ghi W tới 4 chữ số thập phân, và giá trị đối chiếu M ứng với X = 100,19%.",
+ errKeys:[[["0,5332","0.5332","tb 10","trung binh 10","10 nang thu","sai w"],["0,5402","0.5402","dinh luong","20 nang"]],
+          [["101,5","101.5","m sai"],["m = x","m=x","100,19","100.19"]]],
+ verdictKeys:[["dat"],["4,83","4.83"],["15"]],
+ model:"<ul><li><b>Thao tác sai 1 — khung 7.3:</b> lấy W = 0,5332 g là khối lượng bột trung bình của 10 nang thử; sửa lại là W là khối lượng trung bình của các đơn vị thử dùng trong phần định lượng, W = 0,5402 g.</li><li><b>Thao tác sai 2 — khung 7.5:</b> lấy giá trị đối chiếu M = 101,5% trong khi X = 100,19% nằm trong khoảng 98,5–101,5%; sửa lại là M = X = 100,19%.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> AV = ks = 2,4 × 2,01 = 4,83%, nhỏ hơn hoặc bằng 15% nên đạt.</li></ul>"}
+];
+const gv=new URLSearchParams(location.search).get("gv")==="1";
+if(gv)document.body.classList.add("gv");
+const state={};let current=1;
+const nav=document.getElementById("nav"),main=document.getElementById("main");
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
+function hit(text,groups){const t=norm(text);return groups.every(g=>g.some(k=>t.includes(norm(k))));}
+DATA.forEach(d=>{
+  state[d.id]={selected:new Set(),attempts:0,done:false};
+  const b=document.createElement("button");b.id="nav"+d.id;b.textContent=d.title.replace("Chỉ tiêu ","");
+  b.onclick=()=>show(d.id);nav.appendChild(b);
+  const sec=document.createElement("section");sec.className="ind";sec.id="sec"+d.id;
+  sec.innerHTML=`
+   <h2>${d.title}</h2><div class="req">${d.req}</div>
+   <video controls preload="metadata" playsinline src="${d.video}"></video>
+   <div class="quiz">
+    <p class="debai">Hãy xem clip ${d.title.toLowerCase()}, chọn các khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn:</p>
+    <button class="reveal-frames" type="button" aria-expanded="false">Hãy chọn khung hình có lỗi sai</button>
+    <div class="frame-picker" hidden>
+      <p><b>1) Tích chọn nút của khung hình có lỗi sai.</b> Số khung tương ứng nhãn nhỏ trong clip.</p>
+      <div class="frame-buttons">${d.frames.map(f=>`<button class="frame-choice" type="button" data-code="${f[0]}" aria-pressed="false">Khung ${f[0]}</button>`).join("")}</div>
+      <div class="error-details">${d.frames.map(f=>`
+        <div class="error-detail" data-code="${f[0]}" hidden>
+          <h3>Khung ${f[0]}</h3>
+          <label for="err${d.id}-${f[0]}">Lỗi sai phát hiện là gì:</label>
+          <textarea class="error-text" id="err${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Lỗi sai trong khung này là …"></textarea>
+          <label for="fix${d.id}-${f[0]}">Cách chỉnh sửa:</label>
+          <textarea class="fix-text" id="fix${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Cách thực hiện đúng là …"></textarea>
+        </div>`).join("")}
+      </div>
+    </div>
+    <fieldset><legend>2) Bước nào còn thiếu trong clip?</legend>
+      ${d.missingOpts.map((o,i)=>`<label class="opt"><input type="radio" name="miss${d.id}" value="${i}"> ${o}</label>`).join("")}
+    </fieldset>
+    <fieldset><legend>3) Đánh giá kết quả chỉ tiêu này</legend>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="dat"> Đạt</label>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="khong"> Không đạt</label>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="thulai"> Chưa kết luận được, phải thử lại</label>
+      <textarea id="verTxt${d.id}" placeholder="Căn cứ giới hạn: …" style="margin-top:8px"></textarea>
+    </fieldset>
+    <button class="submit" type="button">Nộp nhận xét</button>
+    <div class="feedback"></div>
+    <div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3>${d.model}</div>
+   </div>`;
+  main.appendChild(sec);
+  const picker=sec.querySelector(".frame-picker"),reveal=sec.querySelector(".reveal-frames");
+  reveal.onclick=()=>{
+    picker.hidden=!picker.hidden;
+    reveal.setAttribute("aria-expanded",String(!picker.hidden));
+    reveal.textContent=picker.hidden?"Hãy chọn khung hình có lỗi sai":"Ẩn các nút khung hình";
+  };
+  sec.querySelectorAll(".frame-choice").forEach(btn=>{
+    btn.onclick=()=>{
+      const code=btn.dataset.code,st=state[d.id],detail=sec.querySelector(`.error-detail[data-code="${code}"]`);
+      if(st.selected.has(code)){st.selected.delete(code);btn.setAttribute("aria-pressed","false");detail.hidden=true;}
+      else{st.selected.add(code);btn.setAttribute("aria-pressed","true");detail.hidden=false;}
+    };
+  });
+  sec.querySelector(".submit").onclick=()=>grade(d,sec);
+});
+const fin=document.createElement("section");fin.className="ind";fin.id="sec8";
+fin.innerHTML=`<h2>Câu hỏi tổng hợp cuối bài</h2>
+<table><tr><th>Chỉ tiêu</th><th>Kết quả minh họa</th><th>Yêu cầu</th></tr>
+<tr><td>Tính chất</td><td>Nang cứng, bột trắng, không mùi</td><td>Nang cứng, bột trắng, không mùi</td></tr>
+<tr><td>Độ đồng đều khối lượng</td><td>TB 0,5402 g; giới hạn 0,4997–0,5807 g; 0/20 ngoài giới hạn</td><td>±7,5%; không quá 2/20 ngoài, không nang gấp đôi</td></tr>
+<tr><td>Định tính</td><td>Màu tím; chảy 170 °C; vết tương ứng</td><td>Phản ứng đặc trưng; vết tương ứng đối chiếu</td></tr>
+<tr><td>4-Aminophenol</td><td>Pic thử 12 480; pic chuẩn 15 620</td><td>Không quá 0,1%; pic thử không lớn hơn pic chuẩn</td></tr>
+<tr><td>Tạp chất liên quan</td><td>Vết thử nhạt hơn đối chiếu (1)</td><td>Không đậm hơn đối chiếu (1)</td></tr>
+<tr><td>Định lượng</td><td>101,5%</td><td>95,0–105,0%</td></tr>
+<tr><td>Độ đồng đều đơn vị liều</td><td>AV = 4,83%</td><td>AV ≤ 15%</td></tr>
+<tr><td>Độ hòa tan</td><td>Không thực hiện</td><td>Không dưới 75% trong 45 phút (chỉ giới thiệu)</td></tr></table>
+<p class="debai">Hãy kết luận mẫu viên nang paracetamol 500 mg minh họa đạt hay không đạt ở các chỉ tiêu thực hiện, chỉ ra chỉ tiêu sát giới hạn nhất kèm căn cứ số liệu, và nêu cách ghi chỉ tiêu độ hòa tan trong phiếu kiểm nghiệm của buổi thực tập này.</p>
+<label class="opt"><input type="radio" name="finVer" value="dat"> Mẫu đạt yêu cầu ở các chỉ tiêu thực hiện</label>
+<label class="opt"><input type="radio" name="finVer" value="khong"> Mẫu không đạt yêu cầu ở các chỉ tiêu thực hiện</label>
+<textarea id="finTxt" placeholder="Chỉ tiêu sát giới hạn nhất là … vì …; độ hòa tan ghi …" style="margin-top:8px"></textarea>
+<button class="submit" type="button">Nộp kết luận</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Mẫu đạt ở cả 7 chỉ tiêu thực hiện. Chỉ tiêu sát giới hạn nhất là 4-aminophenol: diện tích pic thử 12 480 bằng khoảng 80% diện tích pic chuẩn 15 620, tương ứng khoảng 0,08% so với giới hạn không quá 0,1%. Độ hòa tan ghi “Không thực hiện trong buổi thực tập”, không ghi đạt hay không đạt cho chỉ tiêu này.</p></div>`;
+main.appendChild(fin);
+const fb=document.createElement("button");fb.id="nav8";fb.textContent="Tổng hợp";fb.onclick=()=>show(8);nav.appendChild(fb);
+let finAttempts=0,finDone=false;
+fin.querySelector(".submit").onclick=()=>{
+  if(finDone)return;
+  const v=(fin.querySelector('input[name=finVer]:checked')||{}).value;
+  const t=document.getElementById("finTxt").value.trim();
+  const box=fin.querySelector(".feedback");
+  if(!v||t.length<10){box.className="feedback hint";box.innerHTML="<h3>Bạn chưa trả lời đầy đủ.</h3><p>Hãy chọn kết luận đạt/không đạt, ghi chỉ tiêu sát giới hạn nhất kèm căn cứ và cách ghi độ hòa tan rồi nộp lại. Lần nộp chưa đầy đủ này không tính là một lần làm.</p>";return;}
+  const parts={"kết luận đạt/không đạt của mẫu":v==="dat",
+    "chỉ tiêu sát giới hạn nhất kèm căn cứ":hit(t,[["4-aminophenol","aminophenol"],["12 480","12480","80%","0,08","0.08"]]),
+    "cách ghi độ hòa tan":hit(t,[["hoa tan"],["khong thuc hien"]])};
+  const allOk=Object.values(parts).every(Boolean);
+  finAttempts++;
+  if(allOk||finAttempts>=2){
+    finDone=true;
+    fin.querySelector(".submit").disabled=true;
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận câu tổng hợp.</h3><p>Hãy chuyển sang hoạt động Post-test ở mục lục phía trên. Đáp án chi tiết sẽ được thảo luận trên lớp.</p>`;
+    checkCompletion();
+    show(current);
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${finAttempts}</h3><p>Gợi ý ôn tập: so từng kết quả minh họa với giới hạn của nó, chú ý tỉ lệ diện tích pic 4-aminophenol của dung dịch thử so với dung dịch chuẩn; độ hòa tan trong buổi này chỉ giới thiệu yêu cầu. Hãy xem lại bảng kết quả và nộp lần 2.</p>`;
+  }
+};
+
+const post=document.createElement("section");post.className="ind";post.id="sec9";
+post.innerHTML=`<h2>Hoạt động Post-test nhiều hình thức</h2>
+<div class="req">Hãy hoàn thiện cả 7 hoạt động dưới đây, mỗi hoạt động ứng với một chỉ tiêu thực hiện. Mỗi hoạt động làm tối đa 2 lần; sau mỗi lần nộp, trang cho biết hoạt động đó đúng hay chưa đúng, bạn đã đúng bao nhiêu trên 7 hoạt động và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</div>
+<div class="lan3-banner" id="lan3Notice"></div>
+<div class="gv-answer"><h3>Hướng dẫn giáo viên — mở lần ba tính điểm</h3><p>Sau khi kết thúc buổi thực hành trên lớp, gửi cho sinh viên địa chỉ trang này kèm tham số <b>?lan3=10</b> để mở lần ba tính điểm với thời gian làm bài 10 phút; đổi số sau dấu bằng để chọn thời lượng khác, ví dụ ?lan3=15 là 15 phút, ?lan3=1 mở lần ba với thời lượng mặc định 10 phút. Đồng hồ đếm ngược bắt đầu khi sinh viên mở link, hết giờ trang tự nộp và khóa bài. Sinh viên nộp một lượt đủ 7 hoạt động; sau khi nộp hoặc hết giờ, trang hiện kết quả, tỉ lệ phần trăm và đáp án, sinh viên không sửa bài được nữa.</p></div>
+
+<article class="post-card" id="post1">
+<h3>Post-test 1 — Tính chất: điền vào chỗ trống</h3>
+<p class="debai">Hãy hoàn thiện dòng ghi sổ tay nhận xét tính chất của mẫu nang cứng chứa bột thuốc màu trắng.</p>
+<p>“Nang cứng, bột thuốc màu trắng, <input class="inline-input" type="text" id="pt1Smell" autocomplete="off" placeholder="điền nhận xét mùi">.”</p>
+<button class="submit" type="button">Nộp hoạt động 1</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Ghi đầy đủ nhận xét cảm quan: “Nang cứng, bột thuốc màu trắng, không mùi.”</p></div>
+</article>
+
+<article class="post-card" id="post2">
+<h3>Post-test 2 — Độ đồng đều khối lượng: sắp xếp thứ tự</h3>
+<p class="debai">Hãy bấm chọn các bước thử độ đồng đều khối lượng của thuốc nang theo đúng thứ tự thực hiện.</p>
+<div class="order-list">
+<button class="order-step" type="button" data-step="3"><span class="num">?</span><span>Cân vỏ nang rỗng đã lau sạch</span></button>
+<button class="order-step" type="button" data-step="1"><span class="num">?</span><span>Cân riêng từng nang cả vỏ và thuốc</span></button>
+<button class="order-step" type="button" data-step="5"><span class="num">?</span><span>Đánh giá theo giới hạn ±7,5%, không quá 2 trong 20 nang ngoài giới hạn</span></button>
+<button class="order-step" type="button" data-step="2"><span class="num">?</span><span>Lấy hết thuốc ra, dùng bông gòn lau sạch vỏ nang</span></button>
+<button class="order-step" type="button" data-step="4"><span class="num">?</span><span>Tính khối lượng bột từng nang bằng hiệu hai lần cân và khối lượng trung bình</span></button>
+</div>
+<button class="reset-order" type="button" id="pt2Reset">Chọn lại thứ tự</button><br>
+<button class="submit" type="button">Nộp hoạt động 2</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Thứ tự đúng: 1) cân riêng từng nang cả vỏ và thuốc; 2) lấy hết thuốc ra, dùng bông gòn lau sạch vỏ nang; 3) cân vỏ nang rỗng đã lau sạch; 4) tính khối lượng bột từng nang bằng hiệu hai lần cân và khối lượng trung bình; 5) đánh giá theo giới hạn ±7,5%, không quá 2 trong 20 nang ngoài giới hạn và không nang nào vượt gấp đôi giới hạn. Số liệu minh họa ghi tới 4 chữ số thập phân: khối lượng trung bình 0,5402 g, giới hạn 0,4997–0,5807 g, nhẹ nhất 0,5260 g, nặng nhất 0,5550 g, 0/20 nang ngoài giới hạn.</p></div>
+</article>
+
+<article class="post-card" id="post3">
+<h3>Post-test 3 — Định tính: nối cột</h3>
+<p class="debai">Hãy nối mỗi phép thử định tính paracetamol với hiện tượng hoặc yêu cầu tương ứng.</p>
+<div class="match-row"><label for="pt3Chem">Cắn đun sôi với acid hydrocloric, để nguội, thêm kali dicromat 5%</label>
+<select id="pt3Chem"><option value="">Chọn hiện tượng</option><option value="a">Màu đỏ, không chuyển sang màu tím</option><option value="b">Màu tím, không chuyển sang màu đỏ</option><option value="c">Tủa đỏ thẫm</option></select></div>
+<div class="match-row"><label for="pt3Mp">Độ chảy của cắn sau khi sấy ở 105 °C</label>
+<select id="pt3Mp"><option value="">Chọn khoảng yêu cầu</option><option value="a">168–172 °C</option><option value="b">148–152 °C</option><option value="c">188–192 °C</option></select></div>
+<div class="match-row"><label for="pt3Tlc">Vết chính sắc ký lớp mỏng của dung dịch thử dưới tử ngoại 254 nm</label>
+<select id="pt3Tlc"><option value="">Chọn yêu cầu</option><option value="a">Đậm hơn vết đối chiếu hai lần</option><option value="b">Rf lớn hơn vết đối chiếu</option><option value="c">Tương ứng vị trí, kích thước, màu sắc với đối chiếu</option></select></div>
+<button class="submit" type="button">Nộp hoạt động 3</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Phản ứng hóa học xuất hiện màu tím, không chuyển sang màu đỏ; độ chảy của cắn khoảng 168–172 °C; vết chính của dung dịch thử tương ứng về vị trí, kích thước và màu sắc với vết chính của dung dịch đối chiếu.</p></div>
+</article>
+
+<article class="post-card" id="post4">
+<h3>Post-test 4 — 4-Aminophenol: đánh giá phép thử</h3>
+<p class="debai">Hãy đánh giá phép thử xác định 4-aminophenol bằng HPLC với kết quả thực nghiệm dưới đây.</p>
+<p>Diện tích pic 4-aminophenol của dung dịch thử là 13 900; diện tích pic của dung dịch chuẩn 0,001% là 15 620. Giới hạn 4-aminophenol không được quá 0,1%.</p>
+<p><label for="pt4Write"><b>Trình bày cách đánh giá và cách viết sổ tay cho phép thử này:</b></label></p>
+<textarea id="pt4Write" placeholder="Trình bày cách so diện tích pic thử với pic chuẩn, kết luận và dòng ghi sổ tay…"></textarea>
+<p class="debai">Hãy lựa chọn kết luận của phép thử:</p>
+<label class="opt"><input type="radio" name="pt4Ver" value="dat"> Đạt</label>
+<label class="opt"><input type="radio" name="pt4Ver" value="khong"> Không đạt</label>
+<label class="opt"><input type="radio" name="pt4Ver" value="thulai"> Chưa kết luận, cần thử lại</label>
+<label class="opt"><input type="radio" name="pt4Ver" value="thieudukien"> Không đủ dữ kiện để kết luận</label>
+<p><label for="pt4Explain"><b>Giải thích:</b></label></p>
+<textarea id="pt4Explain" placeholder="Giải thích ngắn căn cứ đánh giá: so số liệu với giới hạn/mức chất lượng…"></textarea>
+<button class="submit" type="button">Nộp hoạt động 4</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Cách đánh giá: diện tích pic 4-aminophenol của dung dịch thử 13 900 nhỏ hơn diện tích pic của dung dịch chuẩn 0,001% là 15 620 nên hàm lượng 4-aminophenol không quá 0,1%, phép thử đạt.</p><p>Dòng viết sổ tay mẫu: “4-Aminophenol: pic thử 13 900 &lt; pic chuẩn 15 620 — Đạt (không quá 0,1%).”</p><p>Lựa chọn đúng: <b>Đạt</b>.</p><p>Lựa chọn đúng: <b>Đạt</b>. Giải thích mẫu: diện tích pic thử 13 900 nhỏ hơn diện tích pic chuẩn 15 620, tương ứng không quá giới hạn 0,1% nên đạt.</p></div>
+</article>
+
+<article class="post-card" id="post5">
+<h3>Post-test 5 — Tạp chất liên quan: chọn nhận xét đúng</h3>
+<p class="debai">Hãy chọn nhận xét đúng về bản mỏng xác định tạp chất liên quan 4′-cloroacetanilid quan sát dưới tử ngoại 254 nm.</p>
+<label class="opt"><input type="radio" name="pt5Ver" value="a"> Đối chiếu (2) có hai vết tách rõ, vết 4′-cloroacetanilid có Rf lớn hơn; vết của dung dịch thử (1) và vết phụ của dung dịch thử (2) đều nhạt hơn đối chiếu (1) nên đạt</label>
+<label class="opt"><input type="radio" name="pt5Ver" value="b"> Đối chiếu (2) có hai vết tách rõ; vết của dung dịch thử (1) đậm hơn đối chiếu (1) nên đạt</label>
+<label class="opt"><input type="radio" name="pt5Ver" value="c"> Đối chiếu (2) chỉ có một vết duy nhất; vết của dung dịch thử (1) nhạt hơn đối chiếu (1) nên đạt</label>
+<label class="opt"><input type="radio" name="pt5Ver" value="d"> Đối chiếu (2) có hai vết tách rõ, vết 4′-cloroacetanilid có Rf nhỏ hơn; vết phụ của dung dịch thử (2) đậm hơn đối chiếu (1) nên đạt</label>
+<button class="submit" type="button">Nộp hoạt động 5</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Nhận xét đúng là phương án đầu tiên: thử nghiệm có giá trị khi đối chiếu (2) có hai vết tách rõ, vết 4′-cloroacetanilid có Rf lớn hơn; vết tương ứng trên dung dịch thử (1) và vết phụ Rf thấp hơn trên dung dịch thử (2) đều không đậm hơn vết đối chiếu (1) nên đạt.</p></div>
+</article>
+
+<article class="post-card" id="post6">
+<h3>Post-test 6 — Định lượng: tính toán ngắn</h3>
+<p class="debai">Hãy tính hàm lượng paracetamol theo lượng ghi trên nhãn và đánh giá kết quả kèm căn cứ.</p>
+<p>Độ hấp thụ Ax = 0,3430 ở 257 nm; khối lượng bột trung bình một nang m = 0,5400 g; lượng bột cân p = 0,0540 g; A(1%, 1 cm) = 715. Hàm lượng tính theo H% = (Ax/715) × 100000 × (m/p) × 100/500.</p>
+<p><label>Hàm lượng tính được (% lượng ghi trên nhãn): <input type="text" inputmode="decimal" id="pt6Percent" autocomplete="off" placeholder="Ví dụ: 101,5"></label></p>
+<label class="opt"><input type="radio" name="pt6Ver" value="dat"> Đạt</label>
+<label class="opt"><input type="radio" name="pt6Ver" value="khong"> Không đạt</label>
+<label class="opt"><input type="radio" name="pt6Ver" value="thulai"> Chưa kết luận, cần thử lại</label>
+<label class="opt"><input type="radio" name="pt6Ver" value="thieudukien"> Không đủ dữ kiện để kết luận</label>
+<p><label for="pt6Basis"><b>Giải thích:</b></label></p>
+<textarea id="pt6Basis" placeholder="Giải thích căn cứ: so số liệu với giới hạn/mức chất lượng…"></textarea>
+<button class="submit" type="button">Nộp hoạt động 6</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>H% = (0,3430/715) × 100000 × (0,5400/0,0540) × 100/500 = 95,9% lượng ghi trên nhãn, nằm trong giới hạn 95,0–105,0% nên đạt.</p><p>Lựa chọn đúng: <b>Đạt</b>. Giải thích mẫu: hàm lượng khoảng 95,9% nằm trong giới hạn 95,0–105,0% nên đạt.</p></div>
+</article>
+
+<article class="post-card" id="post7">
+<h3>Post-test 7 — Độ đồng đều đơn vị liều: chọn các mệnh đề đúng</h3>
+<p class="debai">Hãy tích chọn tất cả các mệnh đề đúng về phép thử độ đồng đều đơn vị liều của viên nang paracetamol với bộ số liệu thực nghiệm dưới đây.</p>
+<p><b>Bộ số liệu:</b> hàm lượng trung bình từ phần định lượng A = 101,5%; khối lượng trung bình của các đơn vị thử dùng trong phần định lượng W = 0,5402 g. Khối lượng bột của 10 nang thử wi (g): 0,5210; 0,5285; 0,5330; 0,5375; 0,5410; 0,5255; 0,5350; 0,5395; 0,5305; 0,5405. Hàm lượng từng đơn vị Xi = wi × A/W (%).</p>
+<label class="opt"><input type="checkbox" name="pt7Stmt" value="k24"> Hằng số chấp nhận k = 2,4 khi thử 10 nang</label>
+<label class="opt"><input type="checkbox" name="pt7Stmt" value="k20"> Hằng số chấp nhận k = 2,0 khi thử 10 nang</label>
+<label class="opt"><input type="checkbox" name="pt7Stmt" value="mx"> Với bộ số liệu trên, X = 100,18% nên giá trị đối chiếu M = X = 100,18%</label>
+<label class="opt"><input type="checkbox" name="pt7Stmt" value="m1015"> Với bộ số liệu trên, giá trị đối chiếu M = 101,5%</label>
+<label class="opt"><input type="checkbox" name="pt7Stmt" value="avdat"> Với bộ số liệu trên, AV = 3,06% nên chế phẩm đạt độ đồng đều đơn vị liều</label>
+<label class="opt"><input type="checkbox" name="pt7Stmt" value="retry"> Với bộ số liệu trên, cần thử tiếp 20 đơn vị khác vì AV lớn hơn 15%</label>
+<button class="submit" type="button">Nộp hoạt động 7</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Xi = wi × 101,5/0,5402 lần lượt là 97,89; 99,30; 100,15; 100,99; 101,65; 98,74; 100,52; 101,37; 99,68; 101,56%. X = 100,18%, s = 1,27%. Vì 98,5% ≤ X ≤ 101,5% nên M = X = 100,18%. AV = |M − X| + ks = 0 + 2,4 × 1,27 = 3,06%, nhỏ hơn hoặc bằng 15,0% nên đạt, không cần thử tiếp 20 đơn vị. Các mệnh đề đúng: k = 2,4 khi thử 10 nang; M = X = 100,18%; AV = 3,06% nên chế phẩm đạt. W = 0,5402 g là khối lượng trung bình của các đơn vị thử dùng trong phần định lượng, ghi tới 4 chữ số thập phân, không lấy khối lượng trung bình của 10 nang thử 0,5332 g.</p></div>
+</article>
+
+<div id="completion" class="completion-box" hidden>
+<h3 style="margin:0 0 8px">Bạn đã hoàn thiện hoạt động</h3>
+<p>Bạn đã trả lời đầy đủ câu hỏi của cả 7 chỉ tiêu thực hiện, câu tổng hợp và 7 hoạt động Post-test. Hãy chụp hoặc lưu màn hình hoàn thành này để đối chiếu khi vào lớp nếu giảng viên yêu cầu.</p>
+<p id="completionScore"></p>
+<p><b>Đáp án chi tiết sẽ được thảo luận trên lớp.</b></p>
+</div>`;
+main.appendChild(post);
+const pb=document.createElement("button");pb.id="nav9";pb.textContent="Post-test";pb.onclick=()=>show(9);nav.appendChild(pb);
+const postState={};let orderPick=[];const postValidators={},postHints={};
+function postScore(){const c=[1,2,3,4,5,6,7].filter(i=>postState[i]&&postState[i].correct).length;return{c,p:Math.round(c/7*100)};}
+function criteriaScore(){const c=[1,2,3,4,5,6,7].filter(i=>state[i].correct).length;return{c,p:Math.round(c/7*100)};}
+function parseNum(v){const n=Number(String(v||"").trim().replace(",","."));return Number.isFinite(n)?n:null;}
+function radioVal(name){const el=post.querySelector(`input[name=${name}]:checked`);return el?el.value:"";}
+function submitPost(n,validate,hint){
+  const card=document.getElementById("post"+n),box=card.querySelector(".feedback");
+  const st=postState[n]||(postState[n]={attempts:0,done:false});
+  if(st.done)return;
+  const result=validate();
+  if(result.missing&&result.missing.length){
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Bạn chưa trả lời đầy đủ.</h3><p>Còn thiếu: ${result.missing.join("; ")}. Hãy bổ sung rồi nộp lại; lần nộp chưa đầy đủ này không tính là một lần làm.</p>`;
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});return;
+  }
+  st.attempts++;
+  const parts=result.parts,allOk=Object.values(parts).every(Boolean);
+  st.correct=allOk;
+  const sc=postScore();
+  const scoreLine=`<p><b>Hoạt động Post-test ${n}: ${allOk?"Đúng":"Chưa đúng"}.</b> Hiện tại bạn đã đúng ${sc.c}/7 hoạt động Post-test (${sc.p}%).</p>`;
+  if(allOk||st.attempts>=2){
+    st.done=true;card.querySelector(".submit").disabled=true;
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận hoàn thành hoạt động Post-test ${n}.</h3>${scoreLine}<p>Đáp án chi tiết sẽ được thảo luận trên lớp.</p>`;
+checkCompletion();
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${st.attempts}</h3>${scoreLine}<p>Gợi ý ôn tập: ${hint}</p><p>Hãy xem lại yêu cầu của chỉ tiêu và nộp lần 2.</p>`;
+  }
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+postValidators[1]=()=>{
+  const v=document.getElementById("pt1Smell").value.trim(),t=norm(v);
+  if(!v)return{missing:["điền nhận xét mùi vào dòng ghi sổ tay"]};
+  return{parts:{"ghi nhận xét mùi của bột thuốc":t.includes("khong mui")}};
+};postHints[1]="yêu cầu tính chất gồm cả màu và mùi của bột thuốc trong nang cứng.";
+post.querySelectorAll(".order-step").forEach(btn=>btn.onclick=()=>{
+  const step=Number(btn.dataset.step);
+  if(orderPick.includes(step))return;
+  orderPick.push(step);btn.classList.add("selected");
+  btn.querySelector(".num").textContent=orderPick.length;
+});
+document.getElementById("pt2Reset").onclick=()=>{
+  orderPick=[];post.querySelectorAll(".order-step").forEach(btn=>{btn.classList.remove("selected");btn.querySelector(".num").textContent="?";});
+};
+postValidators[2]=()=>{
+  if(orderPick.length<5)return{missing:["bấm chọn đủ 5 bước theo thứ tự"]};
+  return{parts:{"cân nang nguyên trước khi lấy thuốc ra":orderPick[0]===1&&orderPick[1]===2,
+    "cân vỏ rỗng sau khi lau sạch":orderPick[2]===3,
+    "tính khối lượng bột rồi mới đánh giá giới hạn":orderPick[3]===4&&orderPick[4]===5}};
+};postHints[2]="khối lượng bột từng nang là hiệu của lần cân nang nguyên và lần cân vỏ rỗng đã lau sạch bằng bông gòn; ghi khối lượng từng nang, vỏ, bột và khối lượng trung bình tới 4 chữ số thập phân.";
+postValidators[3]=()=>{
+  const a=document.getElementById("pt3Chem").value,b=document.getElementById("pt3Mp").value,c=document.getElementById("pt3Tlc").value;
+  if(!a||!b||!c)return{missing:["nối đủ ba phép thử định tính với hiện tượng hoặc yêu cầu"]};
+  return{parts:{"hiện tượng phản ứng hóa học":a==="b",
+    "khoảng độ chảy của cắn":b==="a",
+    "yêu cầu vết chính sắc ký lớp mỏng":c==="c"}};
+};postHints[3]="nhớ hiện tượng màu của phản ứng với kali dicromat, khoảng độ chảy của cắn và cách so vết chính với dung dịch đối chiếu dưới tử ngoại 254 nm.";
+postValidators[4]=()=>{
+  const write=document.getElementById("pt4Write").value.trim(),ver=radioVal("pt4Ver"),explain=document.getElementById("pt4Explain").value.trim();
+  const missing=[];if(write.length<20)missing.push("trình bày cách đánh giá và cách viết sổ tay cho phép thử 4-aminophenol");if(!ver)missing.push("chọn một trong bốn kết luận đánh giá");
+  if(explain.length<10)missing.push("ghi giải thích căn cứ đánh giá");
+  if(missing.length)return{missing};
+  return{parts:{"so diện tích pic thử với pic chuẩn":hit(write,[["13 900","13900"],["15 620","15620"],["nho hon","khong lon hon"]]),
+    "kết luận theo giới hạn 0,1%":hit(write,[["0,1","0.1"],["dat"]]),
+    "dòng ghi sổ tay kết quả thực tế kèm kết luận":hit(write,[["so tay"],["13 900","13900"],["dat"]]),
+    "lựa chọn Đạt/Không đạt":ver==="dat",
+    "giải thích căn cứ đánh giá":hit(explain,[["13 900","13900"],["15 620","15620"],["nho hon","khong lon hon","0,1","0.1"]])}};
+};postHints[4]="so diện tích pic 4-aminophenol của dung dịch thử với diện tích pic của dung dịch chuẩn 0,001%, rồi ghi sổ tay kết quả thực tế kèm kết luận theo giới hạn 0,1%.";
+postValidators[5]=()=>{
+  const ver=radioVal("pt5Ver");
+  if(!ver)return{missing:["chọn một nhận xét về bản mỏng tạp chất liên quan"]};
+  return{parts:{"nhận xét đúng về bản mỏng tạp chất liên quan":ver==="a"}};
+};postHints[5]="thử nghiệm chỉ có giá trị khi đối chiếu (2) tách hai vết rõ với vết 4′-cloroacetanilid có Rf lớn hơn, và các vết của dung dịch thử được so độ đậm với đối chiếu (1).";
+postValidators[6]=()=>{
+  const pct=parseNum(document.getElementById("pt6Percent").value),ver=radioVal("pt6Ver"),basis=document.getElementById("pt6Basis").value.trim();
+  const missing=[];if(pct===null)missing.push("nhập hàm lượng % tính được");if(!ver)missing.push("chọn một trong bốn kết luận đánh giá");if(basis.length<8)missing.push("ghi giải thích căn cứ đánh giá hàm lượng");
+  if(missing.length)return{missing};
+  return{parts:{"hàm lượng % tính từ độ hấp thụ":Math.abs(pct-95.9)<=0.6,
+    "đánh giá đạt/không đạt":ver==="dat",
+    "căn cứ giới hạn 95,0–105,0%":hit(basis,[["95"],["105"]])}};
+};postHints[6]="thay Ax = 0,3430, m = 0,5400 g, p = 0,0540 g và A(1%, 1 cm) = 715 vào công thức H% rồi đối chiếu giới hạn 95,0–105,0%.";
+postValidators[7]=()=>{
+  const picked=[...post.querySelectorAll('input[name=pt7Stmt]:checked')].map(el=>el.value).sort();
+  if(!picked.length)return{missing:["tích chọn các mệnh đề đúng về độ đồng đều đơn vị liều"]};
+  const want=["avdat","k24","mx"];
+  return{parts:{"chọn đúng các mệnh đề về AV, k và M":picked.length===want.length&&want.every(w=>picked.includes(w))}};
+};postHints[7]="tính Xi = wi × A/W từ bộ số liệu, xác định X, s, M theo khoảng 98,5–101,5%, rồi tính AV = |M − X| + ks với k ứng với 10 nang và so với 15,0%.";
+
+const lan3Param=new URLSearchParams(location.search).get("lan3");
+const lan3Mode=lan3Param!==null;
+const lan3Minutes=lan3Mode?(Number(lan3Param)>1?Number(lan3Param):10):0;
+let lan3Finished=false,lan3Timer=null;
+const lan3Notice=document.getElementById("lan3Notice");
+if(!lan3Mode){
+  lan3Notice.innerHTML="<b>Post-test lần ba tính điểm chưa mở.</b> Hai lần làm hiện tại là luyện tập. Lần ba tính điểm sẽ do giảng viên mở bằng link riêng sau khi kết thúc buổi thực hành trên lớp theo thời khóa biểu, có giới hạn thời gian làm bài.";
+  for(let n=1;n<=7;n++)document.querySelector("#post"+n+" .submit").onclick=()=>submitPost(n,postValidators[n],postHints[n]);
+}else{
+  lan3Notice.innerHTML=`<b>Post-test lần ba — tính điểm.</b> Hãy làm đủ cả 7 hoạt động rồi nộp một lần. Thời gian làm bài: <b>${lan3Minutes} phút</b>, đồng hồ đếm ngược đã bắt đầu; hết giờ trang tự nộp và khóa bài. Sau khi nộp, trang hiện kết quả và đáp án, bạn không sửa bài được nữa. <span class="timer" id="lan3Timer"></span>`;
+  post.querySelectorAll(".post-card .submit,#pt2Reset").forEach(b=>b.style.display="none");
+  const lan3Btn=document.createElement("button");lan3Btn.className="submit";lan3Btn.id="lan3Submit";
+  lan3Btn.textContent="Nộp bài Post-test lần ba (tính điểm)";
+  document.getElementById("completion").before(lan3Btn);
+  const resultBox=document.createElement("div");resultBox.className="completion-box";resultBox.id="lan3Result";resultBox.hidden=true;
+  document.getElementById("completion").before(resultBox);
+  const deadline=Date.now()+lan3Minutes*60000;
+  function tickLan3(){
+    const left=Math.max(0,deadline-Date.now());
+    const mm=String(Math.floor(left/60000)).padStart(2,"0"),ss=String(Math.floor(left%60000/1000)).padStart(2,"0");
+    document.getElementById("lan3Timer").textContent="Thời gian còn lại: "+mm+":"+ss;
+    if(left<=0)finishLan3(true);
+  }
+  function finishLan3(auto){
+    if(lan3Finished)return;
+    const results={},missingAll=[];
+    for(let n=1;n<=7;n++){
+      const r=postValidators[n]();
+      if(r.missing&&r.missing.length){results[n]=false;missingAll.push("Hoạt động "+n+": "+r.missing.join("; "));}
+      else results[n]=Object.values(r.parts).every(Boolean);
+    }
+    if(!auto&&missingAll.length){
+      resultBox.hidden=false;
+      resultBox.innerHTML="<h3>Bạn chưa trả lời đầy đủ, chưa nộp bài lần ba.</h3><p>Còn thiếu: "+missingAll.join(" · ")+". Hãy bổ sung rồi nộp lại trong thời gian còn lại.</p>";
+      resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});return;
+    }
+    lan3Finished=true;clearInterval(lan3Timer);
+    let correct=0;
+    for(let n=1;n<=7;n++){
+      const st=postState[n]||(postState[n]={attempts:0,done:false});
+      st.attempts=3;st.done=true;st.correct=results[n];if(results[n])correct++;
+      const card=document.getElementById("post"+n),box=card.querySelector(".feedback");
+      box.className=results[n]?"feedback ok":"feedback hint";
+      box.innerHTML=`<h3>Hoạt động Post-test ${n} (lần ba tính điểm): ${results[n]?"Đúng":"Chưa đúng"}.</h3><p>Bài làm đã được khóa, đáp án của hoạt động này hiện ngay dưới đây.</p>`;
+      const ans=card.querySelector(".gv-answer h3");if(ans)ans.textContent="Đáp án";
+    }
+    post.querySelectorAll(".post-card input,.post-card select,.post-card textarea,.post-card button").forEach(el=>el.disabled=true);
+    lan3Btn.disabled=true;document.body.classList.add("lan3-done");
+    const pct=Math.round(correct/7*100);
+    resultBox.hidden=false;
+    resultBox.innerHTML=`<h3>Kết quả Post-test lần ba${auto?" (hết giờ, trang tự nộp)":""}</h3><p><b>Bạn đã đúng ${correct}/7 hoạt động Post-test (${pct}%).</b> Đây là điểm lần ba tính chính thức, chấm trên bài bạn đã nộp; bài làm đã khóa và không sửa được nữa. Đáp án từng hoạt động hiện ở mỗi hoạt động phía trên.</p><p>Hãy chụp màn hình kết quả này và nộp lại theo yêu cầu của giảng viên.</p>`;
+    lan3Notice.innerHTML="<b>Post-test lần ba đã nộp và khóa bài.</b> Kết quả và đáp án hiện ở phần Post-test phía dưới.";
+    resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  lan3Btn.onclick=()=>finishLan3(false);
+  tickLan3();lan3Timer=setInterval(tickLan3,250);
+}
+
+function show(id){
+  current=id;
+  document.querySelectorAll("section.ind").forEach(s=>s.classList.add("show"));
+  for(let i=1;i<=9;i++){const b=document.getElementById("nav"+i);
+    b.classList.toggle("active",i===id);
+    b.disabled=false;
+    if(i<=7)b.classList.toggle("done",state[i].done);}
+  const target=document.getElementById("sec"+id);
+  if(target&&window.__started)target.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function checkCompletion(){
+  const allCriteria=[1,2,3,4,5,6,7].every(i=>state[i].done);
+  const allPost=[1,2,3,4,5,6,7].every(i=>postState[i]&&postState[i].done);
+  if(allCriteria&&finDone&&allPost){
+    const done=document.getElementById("completion");done.hidden=false;
+    const ps=postScore(),cs=criteriaScore();
+    document.getElementById("completionScore").innerHTML=`<b>Tổng kết:</b> bạn đã đúng ${ps.c}/7 hoạt động Post-test (${ps.p}%) và đúng ${cs.c}/7 chỉ tiêu trong phần chọn khung hình (${cs.p}%).`;
+    done.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+}
+function grade(d,sec){
+  const st=state[d.id];
+  if(st.done)return;
+  const miss=(sec.querySelector(`input[name=miss${d.id}]:checked`)||{}).value;
+  const ver=(sec.querySelector(`input[name=ver${d.id}]:checked`)||{}).value;
+  const verTxt=document.getElementById("verTxt"+d.id).value.trim();
+  const box=sec.querySelector(".feedback");
+  const missing=[];
+  if(st.selected.size===0)missing.push("chọn ít nhất một khung hình có lỗi sai");
+  const errTxt={},fixTxt={};
+  sec.querySelectorAll(".error-text").forEach(t=>{errTxt[t.dataset.code]=t.value.trim();});
+  sec.querySelectorAll(".fix-text").forEach(t=>{fixTxt[t.dataset.code]=t.value.trim();});
+  st.selected.forEach(code=>{
+    if((errTxt[code]||"").length<8)missing.push("điền lỗi sai phát hiện ở Khung "+code);
+    if((fixTxt[code]||"").length<8)missing.push("điền cách chỉnh sửa ở Khung "+code);
+  });
+  if(miss===undefined)missing.push("chọn bước còn thiếu");
+  if(!ver)missing.push("chọn đánh giá đạt/không đạt/thử lại");
+  if(verTxt.length<5)missing.push("ghi giải thích căn cứ đánh giá");
+  if(missing.length){
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Bạn chưa trả lời đầy đủ.</h3><p>Còn thiếu: ${missing.join("; ")}. Hãy bổ sung rồi nộp lại; lần nộp chưa đầy đủ này không tính là một lần làm.</p>`;
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
+  st.attempts++;
+  const selected=[...st.selected].sort();
+  const parts={
+    "chọn đúng các khung hình có lỗi sai":selected.length===d.wrong.length&&d.wrong.every(w=>st.selected.has(w)),
+    "lỗi sai phát hiện ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(errTxt[w]||"",[d.errKeys[i][0]])),
+    "cách chỉnh sửa ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(fixTxt[w]||"",[d.errKeys[i][1]])),
+    "nhận xét bước còn thiếu":Number(miss)===d.missingOk,
+    "đánh giá đạt/không đạt kèm căn cứ":ver==="dat"&&hit(verTxt,d.verdictKeys)};
+  const allOk=Object.values(parts).every(Boolean);
+  st.correct=allOk;
+  const cs=criteriaScore();
+  const scoreLine=`<p><b>${d.title}: ${allOk?"Đúng":"Chưa đúng"}.</b> Hiện tại bạn đã đúng ${cs.c}/7 chỉ tiêu (${cs.p}%).</p>`;
+  if(allOk||st.attempts>=2){
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận hoàn thành ${d.title.toLowerCase()}.</h3>${scoreLine}<p>Đáp án chi tiết sẽ được thảo luận trên lớp.</p><p>${d.id<7?"Hãy chuyển sang chỉ tiêu tiếp theo ở mục lục phía trên.":"Hãy trả lời câu hỏi tổng hợp cuối bài."}</p>`;
+    sec.querySelector(".submit").disabled=true;
+    finish(d);
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${st.attempts}</h3>${scoreLine}<p>Gợi ý ôn tập: ${d.hint}</p><p>Hãy xem lại clip và nộp lần 2.</p>`;
+  }
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function finish(d){
+  state[d.id].done=true;
+  checkCompletion();
+  show(current);
+}
+show(1);window.__started=true;
+</script>
+</body>
+</html>
