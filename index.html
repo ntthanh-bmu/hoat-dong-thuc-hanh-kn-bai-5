@@ -76,9 +76,9 @@ body.lan3-done .post-card .gv-answer{display:block}
 <body>
 <header>
   <h1>Bài 5 — Kiểm nghiệm thuốc viên nang Paracetamol 500 mg</h1>
-  <p>Viên nang paracetamol 500 mg · Clip không có tiếng, hãy đọc phụ đề · Số liệu trong clip là ví dụ minh họa</p>
+  <p>Viên nang paracetamol 500 mg · Chỉ tiêu 1–4: clip có tiếng và phụ đề, chọn bước có lỗi sai · Chỉ tiêu 5–7: clip không có tiếng, đọc phụ đề, chọn khung hình · Số liệu trong clip là ví dụ minh họa</p>
   <p style="font-weight:700;margin-top:8px">Hoàn thành hoạt động này trước buổi thực nghiệm trên lớp. Bạn phải trả lời đầy đủ câu hỏi của cả 7 chỉ tiêu thực hiện, câu tổng hợp và hoạt động Post-test. Chỉ tiêu độ hòa tan chỉ giới thiệu yêu cầu (không dưới 75% lượng ghi nhãn hòa tan trong 45 phút) và không thực hiện trong buổi thực tập.</p>
-  <p>Hãy xem clip, chọn các khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn. Đáp án sẽ được thảo luận trên lớp.</p>
+  <p>Hãy xem clip; với Chỉ tiêu 1–4 chọn các bước có lỗi sai, với Chỉ tiêu 5–7 chọn các khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng bước/khung đã chọn. Đáp án sẽ được thảo luận trên lớp.</p>
   <span class="badge">Chế độ giáo viên — đáp án mẫu đang hiện</span>
 </header>
 <nav id="nav"></nav>
@@ -86,46 +86,46 @@ body.lan3-done .post-card .gv-answer{display:block}
 <footer>Cả 7 chỉ tiêu thực hiện, câu tổng hợp và Post-test đều mở ngay từ đầu; hãy dùng mục lục để chuyển tới từng phần và trả lời đầy đủ. Độ hòa tan chỉ giới thiệu yêu cầu, không thực hiện. Mỗi chỉ tiêu làm tối đa 2 lần; Post-test làm 2 lần luyện tập và lần thứ ba tính điểm do giảng viên mở bằng link riêng sau buổi thực hành, có giới hạn thời gian; trang cho biết bạn làm đúng hay chưa đúng, đã đúng bao nhiêu hoạt động và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</footer>
 <script>
 const DATA=[
-{id:1,title:"Chỉ tiêu 1 — Tính chất",video:"clip-chi-tieu-1.mp4",
+{id:1,title:"Chỉ tiêu 1 — Tính chất",video:"clip-chi-tieu-1.mp4",stepMode:true,
  req:"Yêu cầu: nang cứng bên trong chứa bột thuốc màu trắng, không mùi. Nhận xét bằng cảm quan. Độ hòa tan chỉ giới thiệu yêu cầu không dưới 75% lượng ghi nhãn hòa tan trong 45 phút, không thực hiện trong buổi thực tập.",
- frames:[["1.1"],["1.2"],["1.3"],["1.4"],["1.5"],["1.6"]],
- wrong:["1.3","1.5"],
+ frames:[["1","Chuẩn bị các nang trên khay"],["2","Quan sát màu bột trong nang"],["3","Mở nang và kiểm tra bột thuốc"],["4","Ghi nhận xét bột thuốc"],["5","Đối chiếu với yêu cầu"],["6","Kết luận chỉ tiêu tính chất"]],
+ wrong:["2","3"],
  missingOpts:["Chưa mở nang để xem bột thuốc bên trong","Chưa nhận xét mùi của bột thuốc","Không thiếu bước nào"],missingOk:2,
- hint:"Chú ý nguồn sáng dùng để nhận xét màu bột thuốc, và đối chiếu dòng ghi sổ tay với đầy đủ yêu cầu tính chất.",
- errKeys:[[["den vang","anh sang vang","bong den vang"],["anh sang thuong","anh sang ban ngay","khong dung den vang"]],
-          [["thieu khong mui","chua ghi mui","bo sot mui","khong ghi mui"],["khong mui","ghi day du","bo sung mui"]]],
+ hint:"Chú ý thời điểm mở nang khi nhận xét bột thuốc và cách tiếp xúc với bột thuốc trong lúc kiểm tra.",
+ errKeys:[[["chua mo nang","qua vo nang","vo nang chua mo","nhin qua vo"],["mo nang","lay bot ra","xem truc tiep bot"]],
+          [["long ban tay tran","tay tran","khong deo gang","do bot len tay"],["gang tay","dia can","thia","khong tiep xuc truc tiep"]]],
  verdictKeys:[["dat"],["trang"],["khong mui"]],
- model:"<ul><li><b>Thao tác sai 1 — khung 1.3:</b> quan sát màu bột thuốc dưới đèn vàng, bột ngả vàng nên nhận xét màu bị sai lệch; sửa lại là quan sát dưới ánh sáng thường (ánh sáng ban ngày), bột thuốc màu trắng.</li><li><b>Thao tác sai 2 — khung 1.5:</b> sổ tay ghi “Nang cứng, bột màu trắng” còn thiếu nhận xét mùi; sửa lại là ghi đầy đủ “Nang cứng, bột thuốc màu trắng, không mùi”.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt, vì nang cứng, bột thuốc màu trắng, không mùi đúng yêu cầu.</li></ul>"},
-{id:2,title:"Chỉ tiêu 2 — Độ đồng đều khối lượng",video:"clip-chi-tieu-2.mp4",
+ model:"<ul><li><b>Thao tác sai 1 — Bước 2:</b> quan sát màu bột qua vỏ nang chưa mở nên không nhận xét trực tiếp được bột thuốc; sửa lại là mở nang, lấy bột ra rồi mới quan sát màu và nhận xét mùi.</li><li><b>Thao tác sai 2 — Bước 3:</b> đổ bột thuốc lên lòng bàn tay trần; sửa lại là đeo găng tay và dùng dụng cụ/đĩa sạch để kiểm tra, không để bột tiếp xúc trực tiếp với da.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt, vì nang cứng, bột thuốc màu trắng, không mùi đúng yêu cầu.</li></ul>"},
+{id:2,title:"Chỉ tiêu 2 — Độ đồng đều khối lượng",video:"clip-chi-tieu-2.mp4",stepMode:true,
  req:"Yêu cầu: chênh lệch khối lượng bột thuốc trong nang không quá ±7,5% khối lượng trung bình. Tiến hành với 20 nang: cân riêng từng nang cả vỏ và thuốc, lấy hết thuốc ra, dùng bông gòn lau sạch vỏ, cân vỏ rỗng; khối lượng bột từng nang là hiệu hai lần cân. Đạt khi không quá 2 trong 20 nang ngoài giới hạn và không nang nào vượt gấp đôi giới hạn. Ghi khối lượng từng nang, vỏ nang, bột thuốc và khối lượng trung bình tới 4 chữ số thập phân.",
- frames:[["2.1"],["2.2"],["2.3"],["2.4"],["2.5"],["2.6"],["2.7"]],
- wrong:["2.3","2.5"],
+ frames:[["1","Lấy 20 nang, chuẩn bị cân và bông gòn"],["2","Cân riêng từng nang nguyên"],["3","Lấy hết thuốc ra khỏi từng nang"],["4","Lau vỏ nang bằng bông gòn"],["5","Cân vỏ nang rỗng"],["6","Tính khối lượng bột trung bình và giới hạn"],["7","Đối chiếu và kết luận"]],
+ wrong:["4","5"],
  missingOpts:["Chưa lau sạch vỏ nang bằng bông gòn","Chưa cân riêng từng nang nguyên","Không thiếu bước nào"],missingOk:2,
- hint:"Chú ý số nang đặt trên đĩa cân ở từng khung và tình trạng vỏ nang khi cân vỏ rỗng; ghi khối lượng tới 4 chữ số thập phân.",
- errKeys:[[["can gop","can chung","20 nang cung","ca 20 nang","chia cho 20"],["can rieng","tung nang"]],
-          [["con bot","chua lau","bot bam","chua sach"],["lau sach","bong gon","truoc khi can vo"]]],
+ hint:"Chú ý tình trạng bông gòn dùng lau vỏ và lượng bột còn lại trong vỏ khi cân vỏ rỗng; ghi khối lượng tới 4 chữ số thập phân.",
+ errKeys:[[["bong uot","bong gon uot","lau bang bong uot"],["bong kho","bong gon kho","lau sach bang bong kho"]],
+          [["con bot","bot bam","chua lay het","vo chua sach"],["lay het bot","lau sach vo","vo sach truoc khi can"]]],
  verdictKeys:[["dat"],["0/20","0 trong 20"],["7,5","7.5","0,5402","0.5402","0,4997","0.4997","0,5807","0.5807","0,5260","0.5260","0,5550","0.5550"]],
- model:"<ul><li><b>Thao tác sai 1 — khung 2.3:</b> đặt cả 20 nang lên đĩa cân cân gộp một lần, không biết khối lượng từng nang; sửa lại là cân riêng từng nang cả vỏ và thuốc.</li><li><b>Thao tác sai 2 — khung 2.5:</b> cân vỏ nang khi trong vỏ vẫn còn bột thuốc bám, bông gòn chưa dùng; sửa lại là lấy hết thuốc, dùng bông gòn lau sạch vỏ rồi mới cân vỏ rỗng.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> khối lượng trung bình 0,5402 g, giới hạn 0,4997–0,5807 g, nhẹ nhất 0,5260 g, nặng nhất 0,5550 g, 0/20 nang ngoài giới hạn ±7,5% nên đạt.</li></ul>"},
-{id:3,title:"Chỉ tiêu 3 — Định tính",video:"clip-chi-tieu-3.mp4",
+ model:"<ul><li><b>Thao tác sai 1 — Bước 4:</b> lau vỏ nang bằng bông ướt làm vỏ ẩm và sai khối lượng vỏ; sửa lại là dùng bông gòn khô lau sạch vỏ.</li><li><b>Thao tác sai 2 — Bước 5:</b> cân vỏ khi vẫn còn bột thuốc bám trong vỏ; sửa lại là lấy hết bột, lau sạch vỏ rồi mới cân vỏ rỗng.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> khối lượng trung bình 0,5402 g, giới hạn 0,4997–0,5807 g, 0/20 nang ngoài giới hạn ±7,5% nên đạt.</li></ul>"},
+{id:3,title:"Chỉ tiêu 3 — Định tính",video:"clip-chi-tieu-3.mp4",stepMode:true,
  req:"Yêu cầu: phản ứng hóa học đặc trưng của paracetamol (đun sôi 0,1 g cắn với 1 ml acid hydrocloric trong 3 phút, thêm 10 ml nước cất, để nguội, thêm 1 giọt kali dicromat 5% xuất hiện màu tím không chuyển sang đỏ; độ chảy của cắn khoảng 168–172 °C) và vết chính sắc ký lớp mỏng của dung dịch thử tương ứng vị trí, kích thước, màu sắc với dung dịch đối chiếu khi quan sát dưới tử ngoại 254 nm.",
- frames:[["3.1"],["3.2"],["3.3"],["3.4"],["3.5"],["3.6"],["3.7"],["3.8"],["3.9"]],
- wrong:["3.4","3.8"],
+ frames:[["1","Chuẩn bị bột thuốc, aceton và thuốc thử"],["2","Chiết bằng aceton, lọc và bay hơi đến cắn"],["3","Đun cắn với acid hydrocloric, thêm nước và kali dicromat"],["4","Quan sát màu và độ chảy của cắn"],["5","Chấm dung dịch thử, đối chiếu và triển khai bản mỏng"],["6","So sánh vết chính với vết đối chiếu"],["7","Đối chiếu yêu cầu định tính"],["8","Kết luận chỉ tiêu định tính"]],
+ wrong:["3","5"],
  missingOpts:["Chưa sấy cắn ở 105 °C để đo độ chảy","Chưa triển khai sắc ký đến 15 cm","Không thiếu bước nào"],missingOk:2,
- hint:"Chú ý hơi bốc lên từ ống nghiệm khi nhỏ kali dicromat, và nguồn sáng dùng để quan sát bản mỏng.",
- errKeys:[[["con nong","chua them nuoc","chua de nguoi","nho ngay","boc hoi"],["them 10 ml nuoc","de nguoi","roi moi them","sau khi nguoi"]],
-          [["anh sang thuong","chua dung tu ngoai","khong phai tu ngoai","tren ban"],["tu ngoai 254","254 nm"]]],
+ hint:"Chú ý nhiệt độ dung dịch khi thêm kali dicromat và thể tích chấm dung dịch thử/đối chiếu lên bản mỏng.",
+ errKeys:[[["con nong","chua de nguoi","them khi nong","dang soi"],["de nguoi","sau khi nguoi","them nuoc roi de nguoi"]],
+          [["2 µl","2 ul","2 microlit","cham 2","thieu the tich"],["20 µl","20 ul","20 microlit","cham 20"]]],
  verdictKeys:[["dat"],["tim"],["170"]],
- model:"<ul><li><b>Thao tác sai 1 — khung 3.4:</b> nhỏ kali dicromat 5% ngay khi dung dịch còn nóng bốc hơi, chưa thêm 10 ml nước cất và chưa để nguội; sửa lại là thêm 10 ml nước cất, để nguội rồi mới thêm 1 giọt kali dicromat 5%.</li><li><b>Thao tác sai 2 — khung 3.8:</b> quan sát bản mỏng dưới ánh sáng thường trên bàn; sửa lại là quan sát dưới ánh sáng tử ngoại 254 nm.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt (đúng), vì xuất hiện màu tím không chuyển sang đỏ, độ chảy 170 °C trong khoảng 168–172 °C và vết chính của dung dịch thử tương ứng dung dịch đối chiếu.</li></ul>"},
-{id:4,title:"Chỉ tiêu 4 — 4-Aminophenol (HPLC)",video:"clip-chi-tieu-4.mp4",
+ model:"<ul><li><b>Thao tác sai 1 — Bước 3:</b> thêm kali dicromat khi dung dịch còn nóng; sửa lại là đun sôi với acid hydrocloric 3 phút, thêm 10 ml nước cất, để nguội rồi mới thêm 1 giọt kali dicromat 5%.</li><li><b>Thao tác sai 2 — Bước 5:</b> chấm dung dịch lên bản mỏng chỉ 2 µl; sửa lại là chấm 20 µl mỗi dung dịch thử và đối chiếu.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt (đúng), vì xuất hiện màu tím không chuyển sang đỏ, độ chảy 170 °C và vết chính tương ứng dung dịch đối chiếu.</li></ul>"},
+{id:4,title:"Chỉ tiêu 4 — 4-Aminophenol (HPLC)",video:"clip-chi-tieu-4.mp4",stepMode:true,
  req:"Yêu cầu: 4-aminophenol không được quá 0,1%. HPLC cột C18 (250 × 4,6 mm, 10 µm), đầu dò PDA ở 272 nm, tốc độ dòng 2 ml/phút, thể tích tiêm 20 µl; diện tích pic 4-aminophenol của dung dịch thử không lớn hơn diện tích pic của dung dịch chuẩn 0,001% trong methanol 15%.",
- frames:[["4.1"],["4.2"],["4.3"],["4.4"],["4.5"],["4.6"],["4.7"]],
- wrong:["4.3","4.4"],
+ frames:[["1","Chuẩn bị hệ HPLC, dung dịch chuẩn và dung dịch thử"],["2","Pha dung dịch chuẩn 4-aminophenol trong methanol 15%"],["3","Chuẩn bị và lọc dung dịch thử"],["4","Tiêm mẫu, đặt tốc độ dòng"],["5","Ghi diện tích pic thử và pic chuẩn"],["6","Đọc diện tích pic thử và pic chuẩn"],["7","Đối chiếu yêu cầu 4-aminophenol"],["8","Kết luận chỉ tiêu 4-aminophenol"]],
+ wrong:["2","5"],
  missingOpts:["Chưa lọc dung dịch thử","Chưa tiêm dung dịch chuẩn","Không thiếu bước nào"],missingOk:2,
- hint:"Chú ý bước sóng hiện trên màn hình đầu dò PDA và nồng độ in trên nhãn lọ dung dịch chuẩn.",
- errKeys:[[["257"],["272"]],
-          [["0,01","0.01","gap muoi","10 lan"],["0,001","0.001"]]],
+ hint:"Chú ý nồng độ dung dịch chuẩn 4-aminophenol và bước sóng phát hiện của đầu dò PDA.",
+ errKeys:[[["0,01","0.01","gap muoi","10 lan"],["0,001","0.001"]],
+          [["257"],["272"]]],
  verdictKeys:[["dat"],["12 480","12480"],["15 620","15620","0,1"]],
- model:"<ul><li><b>Thao tác sai 1 — khung 4.3:</b> đầu dò PDA đặt ở 257 nm; sửa lại là đặt bước sóng phát hiện 272 nm.</li><li><b>Thao tác sai 2 — khung 4.4:</b> lọ dung dịch chuẩn ghi 0,01% 4-aminophenol, gấp mười lần quy định; sửa lại là dùng dung dịch chuẩn chứa 0,001% 4-aminophenol trong methanol 15%.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> diện tích pic thử 12 480 nhỏ hơn pic chuẩn 15 620 nên 4-aminophenol không quá 0,1%, đạt.</li></ul>"},
+ model:"<ul><li><b>Thao tác sai 1 — Bước 2:</b> pha dung dịch chuẩn 4-aminophenol 0,01%, gấp mười lần quy định; sửa lại là dùng dung dịch chuẩn 0,001% trong methanol 15%.</li><li><b>Thao tác sai 2 — Bước 5:</b> đầu dò PDA đặt ở 257 nm; sửa lại là đặt bước sóng phát hiện 272 nm.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> diện tích pic thử 12 480 nhỏ hơn pic chuẩn 15 620 nên 4-aminophenol không quá 0,1%, đạt.</li></ul>"},
 {id:5,title:"Chỉ tiêu 5 — Tạp chất liên quan",video:"clip-chi-tieu-5.mp4",
  req:"Yêu cầu: xác định 4′-cloroacetanilid bằng sắc ký lớp mỏng silica gel F254, dung môi toluen–aceton–cloroform (10 : 25 : 65). Chấm dung dịch thử (1) 200 µl; dung dịch thử (2), đối chiếu (1) và đối chiếu (2) mỗi dung dịch 40 µl; triển khai khoảng 9 cm trong bình không lót giấy, để khô, quan sát tử ngoại 254 nm. Thử nghiệm có giá trị khi đối chiếu (2) có hai vết tách rõ, vết 4′-cloroacetanilid có Rf lớn hơn; vết tương ứng trên dung dịch thử (1) và vết phụ Rf thấp hơn trên dung dịch thử (2) không đậm hơn vết đối chiếu (1).",
  frames:[["5.1"],["5.2"],["5.3"],["5.4"],["5.5"],["5.6"],["5.7"],["5.8"]],
@@ -172,16 +172,16 @@ DATA.forEach(d=>{
    <h2>${d.title}</h2><div class="req">${d.req}</div>
    <video controls preload="metadata" playsinline src="${d.video}"></video>
    <div class="quiz">
-    <p class="debai">Hãy xem clip ${d.title.toLowerCase()}, chọn các khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn:</p>
-    <button class="reveal-frames" type="button" aria-expanded="false">Hãy chọn khung hình có lỗi sai</button>
+    <p class="debai">Hãy xem clip ${d.title.toLowerCase()}, chọn các ${d.stepMode?"bước":"khung hình"} có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng ${d.stepMode?"bước":"khung"} đã chọn:</p>
+    <button class="reveal-frames" type="button" aria-expanded="false">${d.stepMode?"Hãy chọn bước có lỗi sai":"Hãy chọn khung hình có lỗi sai"}</button>
     <div class="frame-picker" hidden>
-      <p><b>1) Tích chọn nút của khung hình có lỗi sai.</b> Số khung tương ứng nhãn nhỏ trong clip.</p>
-      <div class="frame-buttons">${d.frames.map(f=>`<button class="frame-choice" type="button" data-code="${f[0]}" aria-pressed="false">Khung ${f[0]}</button>`).join("")}</div>
+      <p><b>1) Tích chọn nút của ${d.stepMode?"bước":"khung hình"} có lỗi sai.</b> ${d.stepMode?"Số bước tương ứng nhãn “Bước …” trong clip; ngay từ bước chuẩn bị của kiểm nghiệm viên nam đã là Bước 1.":"Số khung tương ứng nhãn nhỏ trong clip."}</p>
+      <div class="frame-buttons">${d.frames.map(f=>`<button class="frame-choice" type="button" data-code="${f[0]}" aria-pressed="false">${d.stepMode?"Bước":"Khung"} ${f[0]}</button>`).join("")}</div>
       <div class="error-details">${d.frames.map(f=>`
         <div class="error-detail" data-code="${f[0]}" hidden>
-          <h3>Khung ${f[0]}</h3>
+          <h3>${d.stepMode?"Bước":"Khung"} ${f[0]}${d.stepMode&&f[1]?" — "+f[1]:""}</h3>
           <label for="err${d.id}-${f[0]}">Lỗi sai phát hiện là gì:</label>
-          <textarea class="error-text" id="err${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Lỗi sai trong khung này là …"></textarea>
+          <textarea class="error-text" id="err${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Lỗi sai trong ${d.stepMode?"bước":"khung"} này là …"></textarea>
           <label for="fix${d.id}-${f[0]}">Cách chỉnh sửa:</label>
           <textarea class="fix-text" id="fix${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Cách thực hiện đúng là …"></textarea>
         </div>`).join("")}
@@ -205,7 +205,7 @@ DATA.forEach(d=>{
   reveal.onclick=()=>{
     picker.hidden=!picker.hidden;
     reveal.setAttribute("aria-expanded",String(!picker.hidden));
-    reveal.textContent=picker.hidden?"Hãy chọn khung hình có lỗi sai":"Ẩn các nút khung hình";
+    reveal.textContent=picker.hidden?(d.stepMode?"Hãy chọn bước có lỗi sai":"Hãy chọn khung hình có lỗi sai"):(d.stepMode?"Ẩn các nút bước":"Ẩn các nút khung hình");
   };
   sec.querySelectorAll(".frame-choice").forEach(btn=>{
     btn.onclick=()=>{
@@ -542,13 +542,13 @@ function grade(d,sec){
   const verTxt=document.getElementById("verTxt"+d.id).value.trim();
   const box=sec.querySelector(".feedback");
   const missing=[];
-  if(st.selected.size===0)missing.push("chọn ít nhất một khung hình có lỗi sai");
+  if(st.selected.size===0)missing.push(d.stepMode?"chọn ít nhất một bước có lỗi sai":"chọn ít nhất một khung hình có lỗi sai");
   const errTxt={},fixTxt={};
   sec.querySelectorAll(".error-text").forEach(t=>{errTxt[t.dataset.code]=t.value.trim();});
   sec.querySelectorAll(".fix-text").forEach(t=>{fixTxt[t.dataset.code]=t.value.trim();});
   st.selected.forEach(code=>{
-    if((errTxt[code]||"").length<8)missing.push("điền lỗi sai phát hiện ở Khung "+code);
-    if((fixTxt[code]||"").length<8)missing.push("điền cách chỉnh sửa ở Khung "+code);
+    if((errTxt[code]||"").length<8)missing.push("điền lỗi sai phát hiện ở "+(d.stepMode?"Bước ":"Khung ")+code);
+    if((fixTxt[code]||"").length<8)missing.push("điền cách chỉnh sửa ở "+(d.stepMode?"Bước ":"Khung ")+code);
   });
   if(miss===undefined)missing.push("chọn bước còn thiếu");
   if(!ver)missing.push("chọn đánh giá đạt/không đạt/thử lại");
@@ -562,9 +562,9 @@ function grade(d,sec){
   st.attempts++;
   const selected=[...st.selected].sort();
   const parts={
-    "chọn đúng các khung hình có lỗi sai":selected.length===d.wrong.length&&d.wrong.every(w=>st.selected.has(w)),
-    "lỗi sai phát hiện ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(errTxt[w]||"",[d.errKeys[i][0]])),
-    "cách chỉnh sửa ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(fixTxt[w]||"",[d.errKeys[i][1]])),
+    [d.stepMode?"chọn đúng các bước có lỗi sai":"chọn đúng các khung hình có lỗi sai"]:selected.length===d.wrong.length&&d.wrong.every(w=>st.selected.has(w)),
+    [d.stepMode?"lỗi sai phát hiện ở từng bước đã chọn":"lỗi sai phát hiện ở từng khung đã chọn"]:d.wrong.every((w,i)=>st.selected.has(w)&&hit(errTxt[w]||"",[d.errKeys[i][0]])),
+    [d.stepMode?"cách chỉnh sửa ở từng bước đã chọn":"cách chỉnh sửa ở từng khung đã chọn"]:d.wrong.every((w,i)=>st.selected.has(w)&&hit(fixTxt[w]||"",[d.errKeys[i][1]])),
     "nhận xét bước còn thiếu":Number(miss)===d.missingOk,
     "đánh giá đạt/không đạt kèm căn cứ":ver==="dat"&&hit(verTxt,d.verdictKeys)};
   const allOk=Object.values(parts).every(Boolean);
